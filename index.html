@@ -978,4 +978,1094 @@
       { name: "Haferflocken", kcal100: 368 },
       { name: "Apfel", kcal100: 52 },
       { name: "Aprikosen frisch", kcal100: 48 },
-      { name: "Banane", kcal100
+      { name: "Banane", kcal100: 89 },
+      { name: "Ananas frisch", kcal100: 50 },
+      { name: "Erdbeeren", kcal100: 32 },
+      { name: "Zucchini", kcal100: 19 },
+      { name: "Brokkoli", kcal100: 34 },
+      { name: "Paprika", kcal100: 31 },
+      { name: "Tomaten", kcal100: 18 },
+      { name: "Gurke", kcal100: 12 },
+      { name: "Feta / Hirtenk\u00e4se light", kcal100: 175 },
+      { name: "Gouda jung", kcal100: 356 },
+      { name: "Butter", kcal100: 741 },
+      { name: "Oliven\u00f6l mild (10g = 1 EL)", kcal100: 884 },
+      { name: "Mandeln / N\u00fcsse", kcal100: 590 },
+      { name: "Waln\u00fcsse", kcal100: 654 },
+      { name: "Salzstangen", kcal100: 380 },
+      { name: "Schokolade Zartbitter", kcal100: 540 }
+    ];
+
+    const SPORT_TYPES = [
+      { id: "shred", name: "\uD83D\uDD25 Shred", kcalPerMin: 9.2 },
+      { id: "walking", name: "\uD83E\uDD7E Walking", kcalPerMin: 6.0 },
+      { id: "schwimmen", name: "\uD83C\uDFCA Schwimmen", kcalPerMin: 7.5 },
+      { id: "ebike", name: "\uD83D\uDEB4 eBike", kcalPerMin: 6.7 },
+      { id: "pilates", name: "\uD83E\uDDD8 Pilates", kcalPerMin: 4.5 },
+      { id: "rudern", name: "\uD83D\uDEA3 Rudern", kcalPerMin: 8.0 }
+    ];
+
+    const DEFAULT_RECIPES = [
+      {
+        id: "r1",
+        title: "Hackpfanne Mexico",
+        book: 1,
+        kcal: 410,
+        bigKcal: 620,
+        img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["250g Rinderhack mager", "1 Paprika", "1 Dose Mais & Kidneybohnen", "1 Zwiebel, 1 Knoblauchzehe", "200g passierte Tomaten", "1 TL mildes Oliven\u00f6l"],
+        classicSteps: "Zwiebel und Knoblauch fein w\u00fcrfeln und in 1 TL mildem Oliven\u00f6l and\u00fcnsten. Hackfleisch kr\u00fcmelig anbraten, gew\u00fcrfelte Paprika, Mais, Bohnen und Tomaten zugeben und 10 Min. k\u00f6cheln lassen.",
+        tm7Steps: "Zwiebel & Knoblauch 5 Sek./Stufe 5 zerkleinern. 1 TL mildes Oliven\u00f6l & Hackfleisch zugeben: 6 Min./120\u00b0C/Linkslauf anbraten. Paprika, Mais, Bohnen & Tomaten zugeben: 8 Min./100\u00b0C/Linkslauf garen.",
+        tags: { heart: true, tm7: true, turbo: true, big: false, dislike: false, kr: true }
+      },
+      {
+        id: "r2",
+        title: "Zitronen-Lachs mit Zucchini-Gem\u00fcse",
+        book: 2,
+        kcal: 385,
+        bigKcal: 580,
+        img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["180g Lachsfilet", "250g Zucchini", "150g Kirschtomaten", "1/2 Bio-Zitrone", "1 TL mildes Oliven\u00f6l", "Dill, Salz, Pfeffer"],
+        classicSteps: "Zucchini in Halbmonde schneiden und mit Tomaten in 1 TL Oliven\u00f6l 6 Min. braten. Lachsfilet w\u00fcrzen, mit Zitronensaft betr\u00e4ufeln und 4 Min. pro Seite mitgaren.",
+        tm7Steps: "500g Wasser in den Mixtopf. Zucchini & Tomaten in den Varoma-Beh\u00e4lter, gew\u00fcrzten Lachs auf den Einlegeboden legen. 16 Min./Varoma/Stufe 1 dampfgaren.",
+        tags: { heart: true, tm7: true, turbo: true, big: false, dislike: false, kr: false }
+      },
+      {
+        id: "r3",
+        title: "Bunter Thunfisch-Protein-Salat",
+        book: 3,
+        kcal: 340,
+        bigKcal: 510,
+        img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["1 Dose Thunfisch in Wasser", "1 gekochtes Ei", "100g Gurke & Tomaten", "50g Feta light", "1 EL s\u00fc\u00dfer Balsamico", "1 TL mildes Oliven\u00f6l"],
+        classicSteps: "Gem\u00fcse w\u00fcrfeln, Thunfisch abtropfen lassen und mit Ei sowie Feta anrichten. Aus s\u00fc\u00dfem Balsamico und mildem Oliven\u00f6l ein Dressing r\u00fchren.",
+        tm7Steps: "Ei im Gareinsatz (400g Wasser) 11 Min./Varoma/Stufe 1 kochen. Gem\u00fcse 3 Sek./Stufe 4 grob zerkleinern und mit Thunfisch & Dressing mischen.",
+        tags: { heart: true, tm7: false, turbo: true, big: false, dislike: false, kr: true }
+      },
+      {
+        id: "r4",
+        title: "Cremiges H\u00e4hnchen-Curry mit Brokkoli",
+        book: 4,
+        kcal: 430,
+        bigKcal: 650,
+        img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["200g H\u00e4hnchenbrust", "250g Brokkolir\u00f6schen", "100ml Kochsahne 7%", "1 TL Currypulver", "150ml Gem\u00fcsebr\u00fche", "1 Fr\u00fchlingszwiebel"],
+        classicSteps: "H\u00e4hnchenstreifen anbraten, Curry kurz mitr\u00f6sten. Mit Br\u00fche und Kochsahne abl\u00f6schen, Brokkoli zugeben und 8 Min. bissfest garen.",
+        tm7Steps: "H\u00e4hnchen & Curry mit 1 TL \u00d6l 4 Min./120\u00b0C/Linkslauf anbraten. Brokkoli, Br\u00fche & Kochsahne zugeben: 9 Min./100\u00b0C/Linkslauf garen.",
+        tags: { heart: false, tm7: true, turbo: false, big: true, dislike: false, kr: true }
+      },
+      {
+        id: "r5",
+        title: "Zucchini-R\u00fchrei-Pfanne mit Dinkelbrot",
+        book: 5,
+        kcal: 330,
+        bigKcal: 495,
+        img: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["3 Eier", "200g Zucchini geraspelt", "1 Scheibe Dinkelbrot (50g)", "Schnittlauch, Salz, Pfeffer"],
+        classicSteps: "Zucchini in der Pfanne 4 Min. anbraten, verquirlte Eier dar\u00fcbergie\u00dfen und stocken lassen. Mit einer Scheibe Dinkelbrot servieren.",
+        tm7Steps: "Zucchini 4 Sek./Stufe 5 raspeln. Eier mit Gew\u00fcrzen 10 Sek./Stufe 4 verquirlen und in der Pfanne \u00fcber den Zucchini stocken lassen.",
+        tags: { heart: true, tm7: false, turbo: true, big: false, dislike: false, kr: false }
+      },
+      {
+        id: "r6",
+        title: "Kabeljau auf Kartoffel-Lauch-Bett",
+        book: 6,
+        kcal: 395,
+        bigKcal: 590,
+        img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["200g Kabeljaufilet", "200g Kartoffeln", "1 Stange Lauch", "150ml Gem\u00fcsebr\u00fche", "1 EL Frischk\u00e4se light"],
+        classicSteps: "Kartoffelscheiben und Lauchringe in Br\u00fche 12 Min. garen. Frischk\u00e4se einr\u00fchren, Kabeljau auflegen und zugedeckt 6 Min. gar ziehen lassen.",
+        tm7Steps: "Kartoffeln & Lauch in Br\u00fche 12 Min./100\u00b0C/Linkslauf garen, w\u00e4hrend der Kabeljau im Varoma dar\u00fcber d\u00e4mpft. Zum Schluss Frischk\u00e4se unterheben.",
+        tags: { heart: true, tm7: true, turbo: true, big: false, dislike: false, kr: true }
+      },
+      {
+        id: "r7",
+        title: "Apfel-Zimt-Porridge aus dem TM7",
+        book: 7,
+        kcal: 320,
+        bigKcal: 480,
+        img: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["50g Haferflocken", "200ml Milch 1,5% oder Haferdrink", "1 kleiner Apfel", "Zimt & 1 EL Skyr"],
+        classicSteps: "Haferflocken mit Milch und geriebenem Apfel 4 Min. unter R\u00fchren aufkochen. Mit Zimt und einem Klecks Skyr toppen.",
+        tm7Steps: "Apfel 4 Sek./Stufe 5 zerkleinern. Haferflocken, Milch & Zimt zugeben: 6 Min./90\u00b0C/Stufe 2 kochen.",
+        tags: { heart: true, tm7: true, turbo: true, big: false, dislike: false, kr: false }
+      },
+      {
+        id: "r8",
+        title: "Mediterrane Gem\u00fcse-Feta-Pfanne",
+        book: 8,
+        kcal: 360,
+        bigKcal: 540,
+        img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["150g Zucchini", "1 Paprika", "100g Champignons", "75g Feta light", "1 TL mildes Oliven\u00f6l", "Italienische Kr\u00e4uter"],
+        classicSteps: "Gem\u00fcse w\u00fcrfeln, in Oliven\u00f6l 8 Min. knackig anbraten, w\u00fcrzen und Feta dar\u00fcber br\u00f6ckeln.",
+        tm7Steps: "Gem\u00fcse 4 Sek./Stufe 4 zerkleinern, mit Oliven\u00f6l 7 Min./120\u00b0C/Linkslauf d\u00fcnsten und mit Feta bestreuen.",
+        tags: { heart: false, tm7: true, turbo: true, big: false, dislike: false, kr: true }
+      },
+      {
+        id: "r9",
+        title: "Quark-Beeren-Bowl mit Knusper-Topping",
+        book: 9,
+        kcal: 290,
+        bigKcal: 435,
+        img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80",
+        ingredients: ["200g Magerquark oder Skyr", "120g Beeren-Mix", "15g gehackte Mandeln", "Vanille"],
+        classicSteps: "Quark mit etwas Wasser und Vanille cremig r\u00fchren, Beeren und Mandeln dar\u00fcbergeben.",
+        tm7Steps: "Alle Zutaten 10 Sek./Stufe 3 cremig r\u00fchren und mit frischen Beeren servieren.",
+        tags: { heart: true, tm7: false, turbo: true, big: false, dislike: false, kr: true }
+      }
+    ];
+
+    const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+
+    /* ============================================================
+       STATE & LOCALSTORAGE
+    ============================================================ */
+    let state = JSON.parse(localStorage.getItem("kochplaner_v2")) || {
+      dailyGoal: 1650,
+      customFoods: [],
+      days: {},
+      recipes: DEFAULT_RECIPES,
+      weekPlan: {
+        Montag: { mittag: "r1", abend: "r3" },
+        Dienstag: { mittag: "r2", abend: "r5" },
+        Mittwoch: { mittag: "r4", abend: "r9" },
+        Donnerstag: { mittag: "r6", abend: "r8" },
+        Freitag: { mittag: "r1", abend: null },
+        Samstag: { mittag: null, abend: null },
+        Sonntag: { mittag: null, abend: null }
+      },
+      weights: {
+        ich: {
+          start: 104.0,
+          goal: 72.0,
+          entries: [
+            { date: "2026-01-07", kg: 104.0 },
+            { date: "2026-07-15", kg: 93.4 },
+            { date: "2026-10-10", kg: 92.6 }
+          ]
+        },
+        mann: {
+          start: 101.0,
+          goal: 88.0,
+          entries: [
+            { date: "2026-07-01", kg: 101.0 }
+          ]
+        }
+      },
+      shoppingChecked: {}
+    };
+
+    let currentDate = new Date().toISOString().slice(0, 10);
+    let selectedFood = null;
+    let selectedSportId = "shred";
+    let activeBookFilter = "all";
+    let activeTagFilter = "all";
+    let recipeListView = false;
+    let activeWeightProfile = "ich";
+    let pendingScanPhotoData = null;
+    let foodSearchTimer = null;
+
+    function saveState() {
+      localStorage.setItem("kochplaner_v2", JSON.stringify(state));
+    }
+
+    function getDayData(dateStr = currentDate) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = { foods: [], water: 0, sports: [] };
+      }
+      return state.days[dateStr];
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    /* ============================================================
+       DATUM & TOP-LEISTE
+    ============================================================ */
+    function formatDateDE(iso) {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (iso === todayIso) return "Heute";
+      const [y, m, d] = iso.split("-");
+      return `${d}.${m}.${y}`;
+    }
+
+    function changeDay(offset) {
+      const d = new Date(currentDate);
+      d.setDate(d.getDate() + offset);
+      currentDate = d.toISOString().slice(0, 10);
+      renderAll();
+    }
+
+    function updateBudgetBar() {
+      document.getElementById("currentDateLabel").textContent = formatDateDE(currentDate);
+      const day = getDayData();
+      const eaten = day.foods.reduce((sum, f) => sum + Number(f.kcal || 0), 0);
+      const sport = day.sports.reduce((sum, s) => sum + Number(s.kcal || 0), 0);
+      const rest = state.dailyGoal - eaten + sport;
+
+      document.getElementById("statGoal").textContent = state.dailyGoal;
+      document.getElementById("statEaten").textContent = Math.round(eaten);
+      document.getElementById("statSport").textContent = `+${Math.round(sport)}`;
+      document.getElementById("statRest").textContent = Math.round(rest);
+
+      const box = document.getElementById("statRestBox");
+      box.classList.toggle("over", rest < 0);
+    }
+
+    /* ============================================================
+       TAB 1: TAGEBUCH (LEBENSMITTEL-SUCHE LOKAL + ONLINE, GETRAENKE, SPORT)
+    ============================================================ */
+    function getAllFoods() {
+      return [...state.customFoods, ...DEFAULT_FOODS];
+    }
+
+    function renderFoodSearchDropdown(items, queryRaw) {
+      const box = document.getElementById("foodSearchResults");
+      box.innerHTML = "";
+      if (items.length === 0) {
+        const emptyRow = document.createElement("div");
+        emptyRow.className = "search-item";
+        emptyRow.innerHTML = `<span>+ &bdquo;${escapeHtml(queryRaw)}&ldquo; neu anlegen</span><small>Tippen</small>`;
+        emptyRow.onclick = () => openCustomFoodModal(queryRaw);
+        box.appendChild(emptyRow);
+      } else {
+        items.slice(0, 15).forEach(f => {
+          const row = document.createElement("div");
+          row.className = "search-item";
+          row.innerHTML = `<span>${escapeHtml(f.name)}</span><small>${Math.round(f.kcal100)} kcal / 100g</small>`;
+          row.onclick = () => pickFood(f.name, f.kcal100);
+          box.appendChild(row);
+        });
+      }
+      box.style.display = "block";
+    }
+
+    async function fetchRemoteFoods(query) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=8&lc=de`;
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const products = Array.isArray(data.products) ? data.products : [];
+        return products
+          .map(p => {
+            const name = (p.product_name_de || p.product_name || "").trim();
+            const kcal100 = Number(p.nutriments && (p.nutriments["energy-kcal_100g"] || p.nutriments["energy-kcal"]));
+            if (!name || !kcal100 || kcal100 <= 0 || kcal100 > 950) return null;
+            return { name, kcal100: Math.round(kcal100) };
+          })
+          .filter(Boolean);
+      } catch (e) {
+        clearTimeout(timer);
+        return [];
+      }
+    }
+
+    function searchFoods() {
+      const raw = document.getElementById("foodSearchInput").value.trim();
+      const q = raw.toLowerCase();
+      const box = document.getElementById("foodSearchResults");
+      const status = document.getElementById("foodSearchStatus");
+
+      clearTimeout(foodSearchTimer);
+
+      if (!q) {
+        box.style.display = "none";
+        status.textContent = "";
+        return;
+      }
+
+      const localMatches = getAllFoods().filter(f => f.name.toLowerCase().includes(q));
+      renderFoodSearchDropdown(localMatches, raw);
+      status.textContent = raw.length >= 2 ? "Lokale Treffer (Online-Suche l\u00e4uft...)" : "";
+
+      if (raw.length >= 2) {
+        foodSearchTimer = setTimeout(async () => {
+          const remoteMatches = await fetchRemoteFoods(raw);
+          const currentInput = document.getElementById("foodSearchInput").value.trim().toLowerCase();
+          if (currentInput !== q) return;
+
+          const combined = [...localMatches];
+          remoteMatches.forEach(rm => {
+            if (!combined.some(c => c.name.toLowerCase() === rm.name.toLowerCase())) {
+              combined.push(rm);
+            }
+          });
+          renderFoodSearchDropdown(combined, raw);
+          status.textContent = remoteMatches.length
+            ? `${combined.length} Treffer (lokal & online)`
+            : `${localMatches.length} lokale Treffer`;
+        }, 300);
+      }
+    }
+
+    function pickFood(name, kcal100) {
+      selectedFood = { name, kcal100 };
+      document.getElementById("foodSearchInput").value = name;
+      document.getElementById("foodSearchResults").style.display = "none";
+      document.getElementById("foodSearchStatus").textContent = `Ausgew\u00e4hlt: ${name} (${Math.round(kcal100)} kcal / 100g)`;
+      updateFoodPreview();
+    }
+
+    function setGrams(g) {
+      document.getElementById("foodGramsInput").value = g;
+      updateFoodPreview();
+    }
+
+    function updateFoodPreview() {
+      const grams = Number(document.getElementById("foodGramsInput").value) || 0;
+      const kcal = selectedFood ? Math.round((selectedFood.kcal100 * grams) / 100) : 0;
+      document.getElementById("foodKcalPreview").textContent = `${kcal} kcal`;
+    }
+
+    function addSelectedFood() {
+      const inputName = document.getElementById("foodSearchInput").value.trim();
+      const grams = Number(document.getElementById("foodGramsInput").value) || 100;
+      const meal = document.getElementById("foodMealSelect").value;
+
+      if (!selectedFood && inputName) {
+        const found = getAllFoods().find(f => f.name.toLowerCase().includes(inputName.toLowerCase()));
+        if (found) selectedFood = found;
+      }
+
+      if (!selectedFood) {
+        alert("Bitte w\u00e4hle zuerst ein Lebensmittel aus der Suche aus oder lege ein eigenes an.");
+        return;
+      }
+
+      const kcal = Math.round((selectedFood.kcal100 * grams) / 100);
+      const day = getDayData();
+      day.foods.push({
+        id: Date.now(),
+        name: `${selectedFood.name} (${grams} g)`,
+        meal,
+        kcal
+      });
+
+      selectedFood = null;
+      document.getElementById("foodSearchInput").value = "";
+      document.getElementById("foodSearchStatus").textContent = "";
+      document.getElementById("foodKcalPreview").textContent = "0 kcal";
+      saveState();
+      renderAll();
+    }
+
+    function openCustomFoodModal(prefill = "") {
+      openModal(`
+        <h3 style="margin-top:0;">+ Eigenes Lebensmittel anlegen</h3>
+        <p class="card-sub">Wird dauerhaft in deiner Suche gespeichert.</p>
+        <input type="text" id="cfName" value="${escapeHtml(prefill)}" placeholder="Name (z. B. Lachsfilet Aldi)" style="margin-bottom:8px;" />
+        <input type="number" id="cfKcal" placeholder="Kalorien pro 100 g (z. B. 195)" style="margin-bottom:12px;" />
+        <button class="btn btn-primary" onclick="saveCustomFood()">Speichern &amp; ausw&auml;hlen</button>
+      `);
+    }
+
+    function saveCustomFood() {
+      const name = document.getElementById("cfName").value.trim();
+      const kcal100 = Number(document.getElementById("cfKcal").value);
+      if (!name || !kcal100) return;
+      state.customFoods.unshift({ name, kcal100 });
+      saveState();
+      closeModal();
+      pickFood(name, kcal100);
+    }
+
+    function renderMeals() {
+      const day = getDayData();
+      const meals = [
+        { key: "Fr\u00fchst\u00fcck", label: "Fr\u00fchst\u00fcck" },
+        { key: "Mittagessen", label: "Mittagessen" },
+        { key: "Abendessen", label: "Abendessen" },
+        { key: "Snack", label: "Snack" }
+      ];
+      const container = document.getElementById("mealsContainer");
+
+      container.innerHTML = meals.map(m => {
+        const items = day.foods.filter(f => f.meal === m.key);
+        const sum = items.reduce((s, i) => s + i.kcal, 0);
+        return `
+          <div class="meal-group">
+            <div class="meal-group-head">
+              <span>${m.label}</span>
+              <span style="color:var(--muted);">${sum} kcal</span>
+            </div>
+            ${items.length === 0 ? `<div style="font-size:12px;color:var(--muted);">Noch nichts eingetragen</div>` : items.map(item => `
+              <div class="log-item">
+                <div class="log-item-info">
+                  ${item.photo ? `<img src="${item.photo}" class="log-thumb" />` : ""}
+                  <div>
+                    <div style="font-weight:600;">${escapeHtml(item.name)}</div>
+                    <small style="color:var(--muted);">${item.kcal} kcal</small>
+                  </div>
+                </div>
+                <button class="del-btn" onclick="deleteFood(${item.id})">&#10005;</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteFood(id) {
+      const day = getDayData();
+      day.foods = day.foods.filter(f => f.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    /* Getraenke */
+    function renderWaterAndDrinks() {
+      const day = getDayData();
+      document.getElementById("waterCountBadge").textContent = `${day.water} / 10 Gl\u00e4ser`;
+      let html = "";
+      for (let i = 1; i <= 10; i++) {
+        html += `<button class="glass-btn ${i <= day.water ? "filled" : ""}" onclick="setWater(${i})">&#128167;</button>`;
+      }
+      document.getElementById("waterGlassesRow").innerHTML = html;
+    }
+
+    function setWater(count) {
+      const day = getDayData();
+      day.water = (day.water === count) ? count - 1 : count;
+      saveState();
+      renderWaterAndDrinks();
+    }
+
+    function quickDrink(name, kcal) {
+      const day = getDayData();
+      day.foods.push({ id: Date.now(), name, meal: "Snack", kcal });
+      saveState();
+      renderAll();
+    }
+
+    /* Sport */
+    function renderSport() {
+      const grid = document.getElementById("sportGrid");
+      grid.innerHTML = SPORT_TYPES.map(s => `
+        <button class="sport-tile ${selectedSportId === s.id ? "selected" : ""}" onclick="selectSport('${s.id}')">
+          <strong>${s.name}</strong>
+          <span>ca. ${Math.round(s.kcalPerMin * 10)} kcal / 10 Min.</span>
+        </button>
+      `).join("");
+
+      const day = getDayData();
+      const totalMin = day.sports.reduce((s, x) => s + x.minutes, 0);
+      document.getElementById("sportTotalBadge").textContent = `${totalMin} Min.`;
+
+      document.getElementById("sportLogList").innerHTML = day.sports.map(sp => `
+        <div class="log-item" style="margin-top:6px;">
+          <div>
+            <strong>${sp.name}</strong> &middot; ${sp.minutes} Min.
+            <small style="color:var(--green);font-weight:700;"> (+${sp.kcal} kcal)</small>
+          </div>
+          <button class="del-btn" onclick="deleteSport(${sp.id})">&#10005;</button>
+        </div>
+      `).join("");
+    }
+
+    function selectSport(id) {
+      selectedSportId = id;
+      renderSport();
+    }
+
+    function addSportEntry() {
+      const mins = Number(document.getElementById("sportMinutesInput").value) || 0;
+      if (mins <= 0) return;
+      const sp = SPORT_TYPES.find(s => s.id === selectedSportId);
+      const kcal = Math.round(sp.kcalPerMin * mins);
+      const day = getDayData();
+      day.sports.push({ id: Date.now(), name: sp.name, minutes: mins, kcal });
+      saveState();
+      renderAll();
+    }
+
+    function deleteSport(id) {
+      const day = getDayData();
+      day.sports = day.sports.filter(s => s.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    /* ============================================================
+       TAB 2: REZEPTE, KOCHBUECHER 1-9, TM7 & MERKLISTE
+    ============================================================ */
+    function renderCookbookFilterBar() {
+      const bar = document.getElementById("cookbookFilterBar");
+      let html = `<button class="chip ${activeBookFilter === 'all' ? 'active' : ''}" onclick="setBookFilter('all')">Alle B&uuml;cher</button>`;
+      for (let i = 1; i <= 9; i++) {
+        html += `<button class="chip ${activeBookFilter === i ? 'active' : ''}" onclick="setBookFilter(${i})">KB ${i}</button>`;
+      }
+      bar.innerHTML = html;
+    }
+
+    function setBookFilter(book) {
+      activeBookFilter = book;
+      renderCookbookFilterBar();
+      renderRecipes();
+    }
+
+    function setTagFilter(tag) {
+      activeTagFilter = tag;
+      document.querySelectorAll("#tagFilterBar .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tag === tag);
+      });
+      renderRecipes();
+    }
+
+    function toggleRecipeView() {
+      recipeListView = !recipeListView;
+      document.getElementById("recipesGrid").classList.toggle("list-view", recipeListView);
+      document.getElementById("viewToggleBtn").innerHTML = recipeListView ? "&#8862; Kacheln" : "&#9776; Liste";
+    }
+
+    function toggleRecipeTag(recipeId, tagKey, event) {
+      if (event) event.stopPropagation();
+      const rec = state.recipes.find(r => r.id === recipeId);
+      if (!rec) return;
+      rec.tags[tagKey] = !rec.tags[tagKey];
+      saveState();
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const q = document.getElementById("recipeSearchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("recipeSortSelect").value;
+
+      let list = state.recipes.filter(r => {
+        if (activeBookFilter !== "all" && r.book !== activeBookFilter) return false;
+        if (activeTagFilter !== "all" && !r.tags[activeTagFilter]) return false;
+        if (q && !r.title.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === "book") list.sort((a, b) => a.book - b.book);
+      if (sort === "kcal_asc") list.sort((a, b) => a.kcal - b.kcal);
+      if (sort === "heart") list.sort((a, b) => (b.tags.heart ? 1 : 0) - (a.tags.heart ? 1 : 0));
+      if (sort === "turbo") list.sort((a, b) => (b.tags.turbo ? 1 : 0) - (a.tags.turbo ? 1 : 0));
+
+      const grid = document.getElementById("recipesGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">Keine Rezepte f&uuml;r diesen Filter gefunden.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => {
+        const displayKcal = r.tags.big ? (r.bigKcal || Math.round(r.kcal * 1.5)) : r.kcal;
+        return `
+          <div class="recipe-card">
+            <img src="${r.img}" class="recipe-img" onclick="openRecipeDetail('${r.id}')" alt="${escapeHtml(r.title)}" />
+            <div class="recipe-body">
+              <div>
+                <div class="recipe-meta">
+                  <span>Kochbuch ${r.book}</span>
+                  <strong>${displayKcal} kcal</strong>
+                </div>
+                <h3 class="recipe-title" onclick="openRecipeDetail('${r.id}')">${escapeHtml(r.title)}</h3>
+              </div>
+              <div class="tag-bar">
+                <button class="tag-btn ${r.tags.heart ? 'on' : ''}" title="War lecker" onclick="toggleRecipeTag('${r.id}','heart',event)">&#10084;&#65039;</button>
+                <button class="tag-btn ${r.tags.tm7 ? 'on' : ''}" title="Mit TM7 gekocht" onclick="toggleRecipeTag('${r.id}','tm7',event)">&#128105;&#8205;&#127859;</button>
+                <button class="tag-btn ${r.tags.turbo ? 'on' : ''}" title="Turbo" onclick="toggleRecipeTag('${r.id}','turbo',event)">&#9889;</button>
+                <button class="tag-btn ${r.tags.big ? 'on' : ''}" title="Gro\u00dfe Portion" onclick="toggleRecipeTag('${r.id}','big',event)">&#127869;</button>
+                <button class="tag-btn ${r.tags.kr ? 'on' : ''}" title="F\u00fcr KR" onclick="toggleRecipeTag('${r.id}','kr',event)">&#128218;</button>
+                <button class="tag-btn ${r.tags.dislike ? 'on' : ''}" title="Nicht so meins" onclick="toggleRecipeTag('${r.id}','dislike',event)">&#128078;</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openRecipeDetail(id, mode = "tm7") {
+      const r = state.recipes.find(x => x.id === id);
+      if (!r) return;
+      const kcal = r.tags.big ? (r.bigKcal || Math.round(r.kcal * 1.5)) : r.kcal;
+
+      openModal(`
+        <img src="${r.img}" style="width:100%;height:190px;object-fit:cover;border-radius:16px;margin-bottom:12px;" />
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge">Kochbuch ${r.book}</span>
+          <strong>${kcal} kcal ${r.tags.big ? "(Gro\u00dfe Portion)" : ""}</strong>
+        </div>
+        <h2 style="margin:6px 0 10px;">${escapeHtml(r.title)}</h2>
+
+        <div class="chip-wrap">
+          <button class="chip ${r.tags.heart ? 'active' : ''}" onclick="toggleRecipeTag('${r.id}','heart');openRecipeDetail('${r.id}','${mode}')">&#10084;&#65039; Lecker</button>
+          <button class="chip ${r.tags.tm7 ? 'active' : ''}" onclick="toggleRecipeTag('${r.id}','tm7');openRecipeDetail('${r.id}','${mode}')">&#128105;&#8205;&#127859; Mit TM7</button>
+          <button class="chip ${r.tags.turbo ? 'active' : ''}" onclick="toggleRecipeTag('${r.id}','turbo');openRecipeDetail('${r.id}','${mode}')">&#9889; Turbo</button>
+          <button class="chip ${r.tags.big ? 'active' : ''}" onclick="toggleRecipeTag('${r.id}','big');openRecipeDetail('${r.id}','${mode}')">&#127869; Gro&szlig;e Portion</button>
+          <button class="chip ${r.tags.kr ? 'active' : ''}" onclick="toggleRecipeTag('${r.id}','kr');openRecipeDetail('${r.id}','${mode}')">&#128218; F&uuml;r KR</button>
+          <button class="chip ${r.tags.dislike ? 'active' : ''}" onclick="toggleRecipeTag('${r.id}','dislike');openRecipeDetail('${r.id}','${mode}')">&#128078; Nicht meins</button>
+        </div>
+
+        <div class="row-2" style="margin:10px 0;">
+          <button class="btn ${mode === 'tm7' ? 'btn-primary' : 'btn-outline'}" onclick="openRecipeDetail('${r.id}','tm7')">TM7-Variante</button>
+          <button class="btn ${mode === 'classic' ? 'btn-primary' : 'btn-outline'}" onclick="openRecipeDetail('${r.id}','classic')">Klassisch</button>
+        </div>
+
+        <div style="background:#f4fbfb;padding:12px;border-radius:14px;margin-bottom:12px;">
+          <strong style="display:block;margin-bottom:6px;">Zutaten:</strong>
+          <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.5;">
+            ${r.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+          </ul>
+          <strong style="display:block;margin:10px 0 4px;">Zubereitung (${mode === 'tm7' ? 'TM7' : 'Klassisch'}):</strong>
+          <p style="margin:0;font-size:14px;line-height:1.5;">${escapeHtml(mode === 'tm7' ? r.tm7Steps : r.classicSteps)}</p>
+        </div>
+
+        <div class="row-2">
+          <select id="recipeTargetMeal">
+            <option value="Mittagessen">Mittagessen</option>
+            <option value="Abendessen">Abendessen</option>
+            <option value="Fr&uuml;hst&uuml;ck">Fr&uuml;hst&uuml;ck</option>
+          </select>
+          <button class="btn btn-primary" onclick="logRecipeToDiary('${r.id}')">+ Ins Tagebuch</button>
+        </div>
+      `);
+    }
+
+    function logRecipeToDiary(id) {
+      const r = state.recipes.find(x => x.id === id);
+      const meal = document.getElementById("recipeTargetMeal").value;
+      const kcal = r.tags.big ? (r.bigKcal || Math.round(r.kcal * 1.5)) : r.kcal;
+      const day = getDayData();
+      day.foods.push({
+        id: Date.now(),
+        name: `${r.title}${r.tags.big ? ' (Gro\u00dfe Portion)' : ''}`,
+        meal,
+        kcal,
+        photo: r.img
+      });
+      saveState();
+      closeModal();
+      switchTab("tagebuch");
+      renderAll();
+    }
+
+    function openAddRecipeModal() {
+      openModal(`
+        <h3 style="margin-top:0;">+ Neues Rezept speichern</h3>
+        <input type="text" id="nrTitle" placeholder="Rezeptname" style="margin-bottom:8px;" />
+        <div class="row-2">
+          <select id="nrBook">
+            ${[1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">Kochbuch ${n}</option>`).join("")}
+          </select>
+          <input type="number" id="nrKcal" placeholder="Kalorien (kcal)" />
+        </div>
+        <textarea id="nrIngredients" rows="2" placeholder="Zutaten (mit Komma trennen)" style="margin-bottom:8px;"></textarea>
+        <textarea id="nrTm7" rows="2" placeholder="TM7-Zubereitung" style="margin-bottom:8px;"></textarea>
+        <textarea id="nrClassic" rows="2" placeholder="Klassische Zubereitung" style="margin-bottom:10px;"></textarea>
+        <button class="btn btn-primary" onclick="saveNewRecipe()">Rezept speichern</button>
+      `);
+    }
+
+    function saveNewRecipe() {
+      const title = document.getElementById("nrTitle").value.trim();
+      const book = Number(document.getElementById("nrBook").value);
+      const kcal = Number(document.getElementById("nrKcal").value) || 350;
+      const ingredients = document.getElementById("nrIngredients").value.split(",").map(s => s.trim()).filter(Boolean);
+      const tm7Steps = document.getElementById("nrTm7").value.trim() || "Nach Wunsch im TM7 zubereiten.";
+      const classicSteps = document.getElementById("nrClassic").value.trim() || "Klassisch in der Pfanne oder im Topf zubereiten.";
+      if (!title) return;
+
+      state.recipes.unshift({
+        id: "r_" + Date.now(),
+        title,
+        book,
+        kcal,
+        bigKcal: Math.round(kcal * 1.5),
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+        ingredients: ingredients.length ? ingredients : ["Zutaten nach Rezept"],
+        tm7Steps,
+        classicSteps,
+        tags: { heart: true, tm7: true, turbo: kcal <= 400, big: false, dislike: false, kr: false }
+      });
+      saveState();
+      closeModal();
+      renderRecipes();
+    }
+
+    /* ============================================================
+       TAB 3: WOCHENPLANER MIT LEICHTEM VERSCHIEBEN
+    ============================================================ */
+    function renderWeekPlan() {
+      const container = document.getElementById("weekDaysContainer");
+      container.innerHTML = DAYS.map(dayName => {
+        const plan = state.weekPlan[dayName] || { mittag: null, abend: null };
+        const rMid = state.recipes.find(r => r.id === plan.mittag);
+        const rEve = state.recipes.find(r => r.id === plan.abend);
+        const dayKcal = (rMid ? rMid.kcal : 0) + (rEve ? rEve.kcal : 0);
+
+        return `
+          <div class="day-card">
+            <div class="day-head">
+              <span>${dayName}</span>
+              <span style="font-size:12px;color:var(--muted);">${dayKcal > 0 ? dayKcal + ' kcal geplant' : ''}</span>
+            </div>
+
+            ${renderWeekSlot(dayName, "mittag", "Mittagessen", rMid)}
+            ${renderWeekSlot(dayName, "abend", "Abendessen", rEve)}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderWeekSlot(dayName, slotKey, label, recipe) {
+      if (!recipe) {
+        return `
+          <div class="slot-box">
+            <div>
+              <div class="slot-label">${label}</div>
+              <div style="font-size:13px;color:var(--muted);">Noch offen</div>
+            </div>
+            <button class="mini-btn" style="color:var(--primary-dark);border-color:var(--primary);" onclick="openPickRecipeForWeek('${dayName}','${slotKey}')">+ W&auml;hlen</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="slot-box">
+          <div style="flex:1;cursor:pointer;" onclick="openRecipeDetail('${recipe.id}')">
+            <div class="slot-label">${label} &middot; ${recipe.kcal} kcal</div>
+            <div style="font-size:14px;font-weight:700;">${escapeHtml(recipe.title)}</div>
+          </div>
+          <div class="slot-actions">
+            <button class="mini-btn" title="Ins heutige Tagebuch" onclick="cookWeekSlotToday('${dayName}','${slotKey}')">&#10003; Heute</button>
+            <button class="mini-btn" title="Auf anderen Tag schieben" onclick="openMoveSlotModal('${dayName}','${slotKey}')">&#8644;</button>
+            <button class="mini-btn" style="color:#b91c1c;" onclick="clearWeekSlot('${dayName}','${slotKey}')">&#10005;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPickRecipeForWeek(dayName, slotKey) {
+      openModal(`
+        <h3 style="margin-top:0;">Gericht f&uuml;r ${dayName} (${slotKey === 'mittag' ? 'Mittag' : 'Abend'})</h3>
+        ${state.recipes.filter(r => !r.tags.dislike).map(r => `
+          <div class="menu-list-item" onclick="assignRecipeToWeek('${dayName}','${slotKey}','${r.id}')">
+            <div>
+              <div>${escapeHtml(r.title)}</div>
+              <small style="color:var(--muted);">KB ${r.book} &middot; ${r.kcal} kcal</small>
+            </div>
+            <span style="color:var(--primary-dark);">+</span>
+          </div>
+        `).join("")}
+      `);
+    }
+
+    function assignRecipeToWeek(dayName, slotKey, recipeId) {
+      state.weekPlan[dayName][slotKey] = recipeId;
+      saveState();
+      closeModal();
+      renderWeekPlan();
+    }
+
+    function clearWeekSlot(dayName, slotKey) {
+      state.weekPlan[dayName][slotKey] = null;
+      saveState();
+      renderWeekPlan();
+    }
+
+    function openMoveSlotModal(fromDay, fromSlot) {
+      openModal(`
+        <h3 style="margin-top:0;">&#8644; Gericht verschieben</h3>
+        <p class="card-sub">Wohin soll das Gericht von <strong>${fromDay}</strong> verschoben (oder getauscht) werden?</p>
+        ${DAYS.map(targetDay => `
+          <div class="row-2" style="margin-bottom:6px;">
+            <button class="btn btn-outline btn-sm" onclick="moveWeekSlot('${fromDay}','${fromSlot}','${targetDay}','mittag')">${targetDay} &middot; Mittag</button>
+            <button class="btn btn-outline btn-sm" onclick="moveWeekSlot('${fromDay}','${fromSlot}','${targetDay}','abend')">${targetDay} &middot; Abend</button>
+          </div>
+        `).join("")}
+      `);
+    }
+
+    function moveWeekSlot(fromDay, fromSlot, toDay, toSlot) {
+      const temp = state.weekPlan[toDay][toSlot];
+      state.weekPlan[toDay][toSlot] = state.weekPlan[fromDay][fromSlot];
+      state.weekPlan[fromDay][fromSlot] = temp;
+      saveState();
+      closeModal();
+      renderWeekPlan();
+    }
+
+    function cookWeekSlotToday(dayName, slotKey) {
+      const rId = state.weekPlan[dayName][slotKey];
+      const r = state.recipes.find(x => x.id === rId);
+      if (!r) return;
+      const day = getDayData();
+      day.foods.push({
+        id: Date.now(),
+        name: r.title,
+        meal: slotKey === "mittag" ? "Mittagessen" : "Abendessen",
+        kcal: r.kcal,
+        photo: r.img
+      });
+      saveState();
+      switchTab("tagebuch");
+      renderAll();
+    }
+
+    /* ============================================================
+       TAB 4: GEWICHT (ICH & MANN + SKALA + RAUFLAUFENDE KURVE)
+    ============================================================ */
+    function switchWeightProfile(prof) {
+      activeWeightProfile = prof;
+      document.getElementById("profIchBtn").classList.toggle("active", prof === "ich");
+      document.getElementById("profMannBtn").classList.toggle("active", prof === "mann");
+      renderWeight();
+    }
+
+    function renderWeight() {
+      const p = state.weights[activeWeightProfile];
+      const current = p.entries.length ? p.entries[p.entries.length - 1].kg : p.start;
+      const lost = Math.max(0, p.start - current);
+      const totalToLose = Math.max(1, p.start - p.goal);
+      const pct = Math.min(100, Math.max(0, Math.round((lost / totalToLose) * 100)));
+
+      document.getElementById("goalWeightInput").value = p.goal;
+      document.getElementById("weightSummaryBox").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+          <div>
+            <span style="font-size:13px;color:var(--muted);">Aktuell</span>
+            <div style="font-size:26px;font-weight:800;">${current.toFixed(1)} kg</div>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:13px;color:var(--muted);">Schon geschafft</span>
+            <div style="font-size:20px;font-weight:800;color:var(--green);">+${lost.toFixed(1)} kg</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("weightScaleFill").style.width = pct + "%";
+      document.getElementById("scaleStartLabel").textContent = `Start: ${p.start} kg`;
+      document.getElementById("scalePercentLabel").textContent = `${pct}% geschafft`;
+      document.getElementById("scaleGoalLabel").textContent = `Ziel: ${p.goal} kg`;
+      document.getElementById("totalLostBadge").textContent = `+${lost.toFixed(1)} kg weg`;
+
+      const svg = document.getElementById("upwardWeightChart");
+      const entries = p.entries;
+      if (entries.length === 0) {
+        svg.innerHTML = "";
+        return;
+      }
+
+      const maxLost = Math.max(totalToLose, ...entries.map(e => p.start - e.kg), 2);
+      const points = entries.map((e, idx) => {
+        const x = entries.length === 1 ? 160 : 20 + (idx / (entries.length - 1)) * 280;
+        const lostVal = Math.max(0, p.start - e.kg);
+        const y = 120 - (lostVal / maxLost) * 95;
+        return { x, y, kg: e.kg, lostVal, date: e.date };
+      });
+
+      const polyPoints = points.map(pt => `${pt.x},${pt.y}`).join(" ");
+      svg.innerHTML = `
+        <line x1="15" y1="120" x2="305" y2="120" stroke="#c5e6e8" stroke-width="1.5" />
+        <line x1="15" y1="25" x2="305" y2="25" stroke="#99e2e8" stroke-dasharray="4" stroke-width="1.5" />
+        <text x="20" y="20" font-size="10" fill="#117a65" font-weight="700">Ziel (${p.goal} kg)</text>
+        <polyline fill="none" stroke="#117a65" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+        ${points.map(pt => `
+          <circle cx="${pt.x}" cy="${pt.y}" r="5" fill="#0fa3b1" stroke="#fff" stroke-width="2" />
+          <text x="${pt.x}" y="${pt.y - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#123238">${pt.kg}kg</text>
+        `).join("")}
+      `;
+
+      document.getElementById("weightHistoryList").innerHTML = [...entries].reverse().map((e, revIdx) => {
+        const origIdx = entries.length - 1 - revIdx;
+        return `
+          <div class="log-item">
+            <span><strong>${e.kg.toFixed(1)} kg</strong> &middot; <small style="color:var(--muted);">${formatDateDE(e.date)}</small></span>
+            ${origIdx > 0 ? `<button class="del-btn" onclick="deleteWeightEntry(${origIdx})">&#10005;</button>` : `<small style="color:var(--muted);">Start</small>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addWeightEntry() {
+      const val = parseFloat(document.getElementById("newWeightInput").value);
+      if (!val || val < 35 || val > 250) return;
+      state.weights[activeWeightProfile].entries.push({ date: currentDate, kg: val });
+      document.getElementById("newWeightInput").value = "";
+      saveState();
+      renderWeight();
+    }
+
+    function updateGoalWeight() {
+      const g = parseFloat(document.getElementById("goalWeightInput").value);
+      if (g && g >= 40) {
+        state.weights[activeWeightProfile].goal = g;
+        saveState();
+        renderWeight();
+      }
+    }
+
+    function deleteWeightEntry(idx) {
+      state.weights[activeWeightProfile].entries.splice(idx, 1);
+      saveState();
+      renderWeight();
+    }
+
+    /* ============================================================
+       TAB 5: FOTO-SCAN & ZUORDNUNG
+    ============================================================ */
+    function previewScanPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingScanPhotoData = e.target.result;
+        const img = document.getElementById("scanPhotoPreview");
+        img.src = pendingScanPhotoData;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function savePhotoMeal() {
+      const title = document.getElementById("scanMealTitle").value.trim() || "Fotografierte Mahlzeit";
+      const kcal = Number(document.getElementById("scanMealKcal").value) || 0;
+      const meal = document.getElementById("scanMealTime").value;
+
+      const day = getDayData();
+      day.foods.push({
+        id: Date.now(),
+        name: title,
+        meal,
+        kcal,
+        photo: pendingScanPhotoData
+      });
+
+      pendingScanPhotoData = null;
+      document.getElementById("scanPhotoPreview").style.display = "none";
+      document.getElementById("scanMealTitle").value = "";
+      document.getElementById("scanMealKcal").value = "";
+      saveState();
+      switchTab("tagebuch");
+      renderAll();
+    }
+
+    /* ============================================================
+       "MEHR"-MENUE, EINKAUFSLISTE & BACKUP
+    ============================================================ */
+    function openMoreMenu() {
+      openModal(`
+        <h3 style="margin-top:0;">Weitere Bereiche</h3>
+        <div class="menu-list-item" onclick="closeModal();switchTab('scan');">
+          <span>&#128248; Mahlzeit fotografieren &amp; zuordnen</span>
+          <span>&#8250;</span>
+        </div>
+        <div class="menu-list-item" onclick="openShoppingListModal()">
+          <span>&#128722; Einkaufsliste aus Wochenplan</span>
+          <span>&#8250;</span>
+        </div>
+        <div class="menu-list-item" onclick="openGoalSettingsModal()">
+          <span>&#127919; Tages-Kalorienziel &auml;ndern (${state.dailyGoal} kcal)</span>
+          <span>&#8250;</span>
+        </div>
+        <div class="menu-list-item" onclick="openBackupModal()">
+          <span>&#128190; Datensicherung &amp; Backup</span>
+          <span>&#8250;</span>
+        </div>
+      `);
+    }
+
+    function openShoppingListModal() {
+      const items = [];
+      DAYS.forEach(d => {
+        const p = state.weekPlan[d];
+        ["mittag", "abend"].forEach(slot => {
+          if (p && p[slot]) {
+            const r = state.recipes.find(x => x.id === p[slot]);
+            if (r) r.ingredients.forEach(ing => items.push(ing));
+          }
+        });
+      });
+
+      openModal(`
+        <h3 style="margin-top:0;">&#128722; Einkaufsliste (Wochenplan)</h3>
+        ${items.length === 0 ? `<p class="card-sub">Plane zuerst Gerichte im Tab &bdquo;Woche&ldquo;, dann erscheinen hier automatisch alle Zutaten.</p>` : items.map((item, idx) => `
+          <div class="menu-list-item" onclick="toggleShopItem(${idx})" style="text-decoration:${state.shoppingChecked[idx] ? 'line-through' : 'none'};opacity:${state.shoppingChecked[idx] ? '0.5' : '1'};">
+            <span>${state.shoppingChecked[idx] ? '&#9989;' : '&#11036;'} ${escapeHtml(item)}</span>
+          </div>
+        `).join("")}
+      `);
+    }
+
+    function toggleShopItem(idx) {
+      state.shoppingChecked[idx] = !state.shoppingChecked[idx];
+      saveState();
+      openShoppingListModal();
+    }
+
+    function openGoalSettingsModal() {
+      openModal(`
+        <h3 style="margin-top:0;">&#127919; Tages-Kalorienziel</h3>
+        <input type="number" id="dailyGoalInput" value="${state.dailyGoal}" style="margin-bottom:10px;" />
+        <button class="btn btn-primary" onclick="saveDailyGoal()">Speichern</button>
+      `);
+    }
+
+    function saveDailyGoal() {
+      const val = Number(document.getElementById("dailyGoalInput").value);
+      if (val >= 1000) {
+        state.dailyGoal = val;
+        saveState();
+        closeModal();
+        renderAll();
+      }
+    }
+
+    function openBackupModal() {
+      const jsonStr = JSON.stringify(state);
+      openModal(`
+        <h3 style="margin-top:0;">&#128190; Datensicherung</h3>
+        <p class="card-sub">Deine Daten werden automatisch gespeichert. Hier kannst du zus&auml;tzlich ein Backup kopieren.</p>
+        <textarea rows="4" readonly style="font-size:11px;margin-bottom:10px;">${escapeHtml(jsonStr)}</textarea>
+        <button class="btn btn-primary" onclick="navigator.clipboard?.writeText(JSON.stringify(state));alert('Backup kopiert!')">Backup kopieren</button>
+      `);
+    }
+
+    /* ============================================================
+       NAVIGATION & MODAL HELPER
+    ============================================================ */
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+    }
+
+    function openModal(html) {
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "modalBackdrop") closeModal();
+    }
+
+    function renderAll() {
+      updateBudgetBar();
+      renderMeals();
+      renderWaterAndDrinks();
+      renderSport();
+      renderCookbookFilterBar();
+      renderRecipes();
+      renderWeekPlan();
+      renderWeight();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
