@@ -245,7 +245,13 @@
       cursor: pointer;
     }
     .nav-btn.active { color: var(--accent-dark); font-weight: 700; }
-    .nav-icon { font-size: 18px; line-height: 1; }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      margin-bottom: 1px;
+    }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
     .status-note { font-size: 12px; color: var(--muted); margin-top: 6px; min-height: 16px; }
@@ -265,11 +271,11 @@
       </div>
       <div class="summary-box">
         <div class="summary-val" id="topProtein">0g</div>
-        <div class="summary-lbl">EiweiÃ</div>
+        <div class="summary-lbl">Eiwei&szlig;</div>
       </div>
       <div class="summary-box">
         <div class="summary-val" id="topLeft">1650</div>
-        <div class="summary-lbl">Ãbrig</div>
+        <div class="summary-lbl">&Uuml;brig</div>
       </div>
     </div>
   </div>
@@ -284,7 +290,7 @@
           </div>
           <button type="button" class="chip-btn small-btn" id="openCustomBtn">+ Eigenes</button>
         </div>
-        <p class="sub">Lebensmittel suchen (z. B. Orangensaft, Naturjoghurt, HÃ¤hnchen), Menge &amp; Tageszeit wÃ¤hlen.</p>
+        <p class="sub">Lebensmittel suchen (z. B. Orangensaft, Naturjoghurt, H&auml;hnchen), Menge &amp; Tageszeit w&auml;hlen.</p>
 
         <input type="search" id="searchInput" class="input-field" placeholder="Lebensmittel suchen..." autocomplete="off" />
         <div id="searchStatus" class="status-note"></div>
@@ -298,7 +304,7 @@
         <div class="controls-row">
           <input type="number" id="gramsInput" class="input-field" value="150" min="1" max="5000" step="1" />
           <select id="mealSelect" class="input-field">
-            <option value="FrÃ¼hstÃ¼ck">FrÃ¼hstÃ¼ck</option>
+            <option value="Fr&uuml;hst&uuml;ck">Fr&uuml;hst&uuml;ck</option>
             <option value="Mittagessen" selected>Mittagessen</option>
             <option value="Abendessen">Abendessen</option>
             <option value="Snack">Snack</option>
@@ -324,8 +330,8 @@
     <div id="tab-recipes" class="tab-pane">
       <div class="card">
         <h2>Schnelle Ideen</h2>
-        <p class="sub">Mit einem Tipp ins Tagebuch Ã¼bernehmen.</p>
-        <div class="result-item" onclick="quickAddPreset('FrÃ¼hstÃ¼ck', 'Naturjoghurt 1,5%', 200)">
+        <p class="sub">Mit einem Tipp ins Tagebuch &uuml;bernehmen.</p>
+        <div class="result-item" onclick="quickAddPreset('Fr&uuml;hst&uuml;ck', 'Naturjoghurt 1,5%', 200)">
           <div><strong>Joghurt-Schale</strong><div class="result-meta">200 g Naturjoghurt 1,5%</div></div>
           <span class="result-meta">102 kcal</span>
         </div>
@@ -333,8 +339,8 @@
           <div><strong>Glas Orangensaft</strong><div class="result-meta">200 ml Orangensaft</div></div>
           <span class="result-meta">88 kcal</span>
         </div>
-        <div class="result-item" onclick="quickAddPreset('Abendessen', 'HÃ¤hnchenbrustfilet', 200)">
-          <div><strong>HÃ¤hnchen-Portion</strong><div class="result-meta">200 g HÃ¤hnchenbrustfilet</div></div>
+        <div class="result-item" onclick="quickAddPreset('Abendessen', 'H\u00e4hnchenbrustfilet', 200)">
+          <div><strong>H&auml;hnchen-Portion</strong><div class="result-meta">200 g H&auml;hnchenbrustfilet</div></div>
           <span class="result-meta">220 kcal</span>
         </div>
       </div>
@@ -343,7 +349,7 @@
     <!-- WOCHE -->
     <div id="tab-week" class="tab-pane">
       <div class="card">
-        <h2>WochenÃ¼bersicht</h2>
+        <h2>Wochen&uuml;bersicht</h2>
         <p class="sub">Deine Kalorien der letzten Tage in diesem Browser.</p>
         <div id="weekSummaryContent"></div>
       </div>
@@ -375,7 +381,7 @@
     </div>
   </div>
 
-  <!-- MODAL FÃR EIGENES LEBENSMITTEL -->
+  <!-- MODAL FUER EIGENES LEBENSMITTEL -->
   <div class="modal-backdrop" id="customModal">
     <div class="modal-card">
       <h3>Eigenes Lebensmittel anlegen</h3>
@@ -388,7 +394,7 @@
         <input type="number" id="customKcal" class="input-field" step="0.1" placeholder="z. B. 44" />
       </div>
       <div class="form-group">
-        <label for="customProtein">EiweiÃ pro 100 g / ml (g)</label>
+        <label for="customProtein">Eiwei&szlig; pro 100 g / ml (g)</label>
         <input type="number" id="customProtein" class="input-field" step="0.1" value="0.7" />
       </div>
       <div class="btn-row">
@@ -400,18 +406,18 @@
 
   <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-tab="diary"><span class="nav-icon">ð</span>Tagebuch</button>
-    <button type="button" class="nav-btn" data-tab="recipes"><span class="nav-icon">ð¥</span>Rezepte</button>
-    <button type="button" class="nav-btn" data-tab="week"><span class="nav-icon">ð</span>Woche</button>
-    <button type="button" class="nav-btn" data-tab="weight"><span class="nav-icon">âï¸</span>Gewicht</button>
-    <button type="button" class="nav-btn" data-tab="more"><span class="nav-icon">â°</span>Mehr</button>
+    <button type="button" class="nav-btn active" data-tab="diary"><span class="nav-dot"></span>Tagebuch</button>
+    <button type="button" class="nav-btn" data-tab="recipes"><span class="nav-dot"></span>Rezepte</button>
+    <button type="button" class="nav-btn" data-tab="week"><span class="nav-dot"></span>Woche</button>
+    <button type="button" class="nav-btn" data-tab="weight"><span class="nav-dot"></span>Gewicht</button>
+    <button type="button" class="nav-btn" data-tab="more"><span class="nav-dot"></span>Mehr</button>
   </nav>
 
   <script>
     const BUILTIN_FOODS = [
       { name: "Orangensaft", kcal: 44, protein: 0.7 },
       { name: "Naturjoghurt 1,5%", kcal: 51, protein: 4.5 },
-      { name: "HÃ¤hnchenbrustfilet", kcal: 110, protein: 23.0 },
+      { name: "H\u00e4hnchenbrustfilet", kcal: 110, protein: 23.0 },
       { name: "Lachsfilet", kcal: 202, protein: 19.9 },
       { name: "Trauben", kcal: 71, protein: 0.7 },
       { name: "Apfel", kcal: 54, protein: 0.3 },
@@ -426,7 +432,7 @@
       { name: "Gurke", kcal: 13, protein: 0.6 },
       { name: "Avocado", kcal: 160, protein: 2.0 },
       { name: "Mandeln", kcal: 576, protein: 21.0 },
-      { name: "OlivenÃ¶l", kcal: 884, protein: 0.0 }
+      { name: "Oliven\u00f6l", kcal: 884, protein: 0.0 }
     ];
 
     const STORAGE_KEY = "abnehmtagebuch_v1";
@@ -483,11 +489,11 @@
       const statusEl = document.getElementById("searchStatus");
       statusEl.textContent = extraMsg;
       if (!items.length) {
-        listEl.innerHTML = `<div class="result-item"><span>Kein Treffer â Ã¼ber â+ Eigenesâ anlegen</span></div>`;
+        listEl.innerHTML = `<div class="result-item"><span>Kein Treffer &ndash; &uuml;ber &bdquo;+ Eigenes&ldquo; anlegen</span></div>`;
         return;
       }
       listEl.innerHTML = "";
-      items.slice(0, 15).forEach((item, idx) => {
+      items.slice(0, 15).forEach((item) => {
         const div = document.createElement("div");
         div.className = "result-item" + (item.name === selectedFood.name ? " active" : "");
         div.innerHTML = `<span>${escapeHtml(item.name)}</span><span class="result-meta">${Math.round(item.kcal)} kcal / 100g</span>`;
@@ -532,7 +538,7 @@
         ? allFoods.filter(f => f.name.toLowerCase().includes(qLower))
         : allFoods.slice(0, 8);
 
-      renderResults(localMatches, q.length >= 2 ? "Lokale Treffer â Online-Suche lÃ¤uft..." : "");
+      renderResults(localMatches, q.length >= 2 ? "Lokale Treffer \u2013 Online-Suche l\u00e4uft..." : "");
 
       clearTimeout(searchTimer);
       if (q.length >= 2) {
@@ -599,24 +605,29 @@
       document.getElementById("topLeft").textContent = left;
       document.getElementById("goalInput").value = state.goal;
 
-      const meals = ["FrÃ¼hstÃ¼ck", "Mittagessen", "Abendessen", "Snack"];
+      const meals = [
+        { key: "Fr\u00fchst\u00fcck", label: "Fr\u00fchst\u00fcck" },
+        { key: "Mittagessen", label: "Mittagessen" },
+        { key: "Abendessen", label: "Abendessen" },
+        { key: "Snack", label: "Snack" }
+      ];
       const mealsCard = document.getElementById("mealsCard");
       mealsCard.innerHTML = meals.map(meal => {
-        const items = dayEntries.filter(e => e.meal === meal);
+        const items = dayEntries.filter(e => e.meal === meal.key);
         const mealKcal = items.reduce((s, e) => s + e.kcal, 0);
         const rowsHtml = items.map(item => `
           <div class="entry-row">
             <span>${escapeHtml(item.name)} (${item.grams}g)</span>
             <span>
               <strong>${item.kcal} kcal</strong>
-              <button type="button" class="del-btn" onclick="deleteEntry(${item.id})" aria-label="LÃ¶schen">â</button>
+              <button type="button" class="del-btn" onclick="deleteEntry(${item.id})" aria-label="L\u00f6schen">x</button>
             </span>
           </div>
         `).join("");
         return `
           <div class="meal-section">
             <div class="meal-head">
-              <span>${meal}</span>
+              <span>${meal.label}</span>
               <span>${mealKcal} kcal</span>
             </div>
             ${rowsHtml}
@@ -629,7 +640,7 @@
       const days = Object.keys(state.entries).sort().reverse().slice(0, 7);
       const wrap = document.getElementById("weekSummaryContent");
       if (!days.length) {
-        wrap.innerHTML = `<p class="sub">Noch keine EintrÃ¤ge vorhanden.</p>`;
+        wrap.innerHTML = `<p class="sub">Noch keine Eintr\u00e4ge vorhanden.</p>`;
         return;
       }
       wrap.innerHTML = days.map(d => {
