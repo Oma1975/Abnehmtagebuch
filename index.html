@@ -9,21 +9,22 @@
   <title>Abnehmtagebuch</title>
   <style>
     :root {
-      --bg: #eef7f5;
+      --bg: #e6f7f6;
+      --bg-2: #d6f0ee;
       --card: #ffffff;
-      --accent: #18a589;
-      --accent-dark: #117a65;
-      --accent-soft: #dff3ee;
-      --text: #16302b;
-      --muted: #5c7670;
-      --border: #d7eae5;
+      --accent: #0fa3b1;
+      --accent-dark: #0b7a85;
+      --accent-soft: #d9f3f5;
+      --text: #123238;
+      --muted: #4f737a;
+      --border: #c5e6e8;
       --danger: #c0392b;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #e4f4f0 0%, #f5faf9 100%);
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
       color: var(--text);
       padding-bottom: 84px;
       min-height: 100vh;
@@ -32,7 +33,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -55,7 +56,7 @@
       background: var(--card);
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 6px 20px rgba(22, 48, 43, 0.06);
+      box-shadow: 0 6px 20px rgba(18, 50, 56, 0.06);
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
@@ -77,7 +78,7 @@
     .input-field {
       width: 100%;
       padding: 12px 14px;
-      border: 1.5px solid #c7dfd9;
+      border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
       outline: none;
@@ -89,11 +90,11 @@
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #fafdfc;
+      background: #f8fdfd;
     }
     .result-item {
       padding: 10px 12px;
-      border-bottom: 1px solid #eaf4f1;
+      border-bottom: 1px solid #e6f4f5;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -138,7 +139,7 @@
       margin-top: 10px;
     }
     .chip-btn {
-      border: 1px solid #c7dfd9;
+      border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
       padding: 7px 12px;
@@ -157,15 +158,15 @@
       margin-top: 14px;
       padding: 14px;
       border: none;
-      background: linear-gradient(135deg, #27c2a2, #15937a);
+      background: linear-gradient(135deg, #17b8c7, var(--accent-dark));
       color: #fff;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(21, 147, 122, 0.25);
+      box-shadow: 0 6px 16px rgba(11, 122, 133, 0.24);
     }
     .primary-btn:active { transform: scale(0.99); }
     .meal-section {
-      border-top: 1px solid #edf5f3;
+      border-top: 1px solid #e7f4f5;
       padding: 12px 0;
     }
     .meal-section:first-of-type { border-top: none; }
@@ -215,7 +216,7 @@
     .secondary-btn {
       flex: 1;
       padding: 12px;
-      border: 1px solid #c7dfd9;
+      border: 1px solid var(--border);
       background: #fff;
       border-radius: 12px;
       cursor: pointer;
@@ -281,7 +282,6 @@
   </div>
 
   <div class="container">
-    <!-- TAGEBUCH -->
     <div id="tab-diary" class="tab-pane active">
       <div class="card">
         <div class="card-header">
@@ -290,7 +290,7 @@
           </div>
           <button type="button" class="chip-btn small-btn" id="openCustomBtn">+ Eigenes</button>
         </div>
-        <p class="sub">Lebensmittel suchen (z. B. Orangensaft, Naturjoghurt, H&auml;hnchen), Menge &amp; Tageszeit w&auml;hlen.</p>
+        <p class="sub">Lebensmittel suchen (z. B. Apfelsaft, Orangensaft, Naturjoghurt), Menge &amp; Tageszeit w&auml;hlen.</p>
 
         <input type="search" id="searchInput" class="input-field" placeholder="Lebensmittel suchen..." autocomplete="off" />
         <div id="searchStatus" class="status-note"></div>
@@ -326,18 +326,17 @@
       <div class="card" id="mealsCard"></div>
     </div>
 
-    <!-- REZEPTE -->
     <div id="tab-recipes" class="tab-pane">
       <div class="card">
         <h2>Schnelle Ideen</h2>
         <p class="sub">Mit einem Tipp ins Tagebuch &uuml;bernehmen.</p>
-        <div class="result-item" onclick="quickAddPreset('Fr&uuml;hst&uuml;ck', 'Naturjoghurt 1,5%', 200)">
+        <div class="result-item" onclick="quickAddPreset('Fr\u00fchst\u00fcck', 'Naturjoghurt 1,5%', 200)">
           <div><strong>Joghurt-Schale</strong><div class="result-meta">200 g Naturjoghurt 1,5%</div></div>
           <span class="result-meta">102 kcal</span>
         </div>
         <div class="result-item" onclick="quickAddPreset('Snack', 'Orangensaft', 200)">
           <div><strong>Glas Orangensaft</strong><div class="result-meta">200 ml Orangensaft</div></div>
-          <span class="result-meta">88 kcal</span>
+          <span class="result-meta">92 kcal</span>
         </div>
         <div class="result-item" onclick="quickAddPreset('Abendessen', 'H\u00e4hnchenbrustfilet', 200)">
           <div><strong>H&auml;hnchen-Portion</strong><div class="result-meta">200 g H&auml;hnchenbrustfilet</div></div>
@@ -346,7 +345,6 @@
       </div>
     </div>
 
-    <!-- WOCHE -->
     <div id="tab-week" class="tab-pane">
       <div class="card">
         <h2>Wochen&uuml;bersicht</h2>
@@ -355,7 +353,6 @@
       </div>
     </div>
 
-    <!-- GEWICHT -->
     <div id="tab-weight" class="tab-pane">
       <div class="card">
         <h2>Gewicht eintragen</h2>
@@ -368,7 +365,6 @@
       </div>
     </div>
 
-    <!-- MEHR -->
     <div id="tab-more" class="tab-pane">
       <div class="card">
         <h2>Einstellungen</h2>
@@ -381,21 +377,20 @@
     </div>
   </div>
 
-  <!-- MODAL FUER EIGENES LEBENSMITTEL -->
   <div class="modal-backdrop" id="customModal">
     <div class="modal-card">
       <h3>Eigenes Lebensmittel anlegen</h3>
       <div class="form-group">
         <label for="customName">Name</label>
-        <input type="text" id="customName" class="input-field" placeholder="z. B. Orangensaft" />
+        <input type="text" id="customName" class="input-field" placeholder="z. B. Apfelsaft" />
       </div>
       <div class="form-group">
         <label for="customKcal">Kalorien pro 100 g / ml (kcal)</label>
-        <input type="number" id="customKcal" class="input-field" step="0.1" placeholder="z. B. 44" />
+        <input type="number" id="customKcal" class="input-field" step="0.1" placeholder="z. B. 46" />
       </div>
       <div class="form-group">
         <label for="customProtein">Eiwei&szlig; pro 100 g / ml (g)</label>
-        <input type="number" id="customProtein" class="input-field" step="0.1" value="0.7" />
+        <input type="number" id="customProtein" class="input-field" step="0.1" value="0.1" />
       </div>
       <div class="btn-row">
         <button type="button" class="secondary-btn" id="cancelCustomBtn">Abbrechen</button>
@@ -404,7 +399,6 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="diary"><span class="nav-dot"></span>Tagebuch</button>
     <button type="button" class="nav-btn" data-tab="recipes"><span class="nav-dot"></span>Rezepte</button>
@@ -415,24 +409,36 @@
 
   <script>
     const BUILTIN_FOODS = [
-      { name: "Orangensaft", kcal: 44, protein: 0.7 },
+      { name: "Apfelsaft", kcal: 46, protein: 0.1 },
+      { name: "Orangensaft", kcal: 46, protein: 0.7 },
+      { name: "Apfelschorle", kcal: 28, protein: 0.1 },
       { name: "Naturjoghurt 1,5%", kcal: 51, protein: 4.5 },
+      { name: "Magerquark", kcal: 67, protein: 12.0 },
       { name: "H\u00e4hnchenbrustfilet", kcal: 110, protein: 23.0 },
+      { name: "Putenbrust", kcal: 108, protein: 22.0 },
       { name: "Lachsfilet", kcal: 202, protein: 19.9 },
+      { name: "Kabeljau", kcal: 82, protein: 18.0 },
       { name: "Trauben", kcal: 71, protein: 0.7 },
       { name: "Apfel", kcal: 54, protein: 0.3 },
       { name: "Banane", kcal: 89, protein: 1.1 },
+      { name: "Erdbeeren", kcal: 32, protein: 0.8 },
       { name: "Haferflocken", kcal: 368, protein: 13.5 },
       { name: "Dinkelbrot", kcal: 235, protein: 8.5 },
+      { name: "Vollkornbrot", kcal: 210, protein: 7.5 },
+      { name: "Br\u00f6tchen", kcal: 265, protein: 8.0 },
       { name: "Ei (gekocht)", kcal: 155, protein: 13.0 },
       { name: "Reis (gekocht)", kcal: 130, protein: 2.7 },
       { name: "Nudeln (gekocht)", kcal: 138, protein: 4.5 },
       { name: "Kartoffeln (gekocht)", kcal: 73, protein: 1.5 },
       { name: "Tomaten", kcal: 18, protein: 0.9 },
       { name: "Gurke", kcal: 13, protein: 0.6 },
+      { name: "Brokkoli", kcal: 34, protein: 2.8 },
       { name: "Avocado", kcal: 160, protein: 2.0 },
       { name: "Mandeln", kcal: 576, protein: 21.0 },
-      { name: "Oliven\u00f6l", kcal: 884, protein: 0.0 }
+      { name: "Waln\u00fcsse", kcal: 654, protein: 15.2 },
+      { name: "Oliven\u00f6l", kcal: 884, protein: 0.0 },
+      { name: "Butter", kcal: 741, protein: 0.7 },
+      { name: "Gouda (48% Fett)", kcal: 356, protein: 25.0 }
     ];
 
     const STORAGE_KEY = "abnehmtagebuch_v1";
@@ -458,8 +464,8 @@
     }
 
     let state = loadState();
-    let allFoods = [...state.customFoods, ...BUILTIN_FOODS];
-    let selectedFood = allFoods[1] || allFoods[0];
+    let allFoods = [];
+    let selectedFood = null;
     let searchTimer = null;
 
     function saveState() {
@@ -470,15 +476,20 @@
 
     function rebuildFoodList() {
       allFoods = [...state.customFoods, ...BUILTIN_FOODS];
+      if (!selectedFood) {
+        selectedFood = allFoods.find(f => f.name === "Naturjoghurt 1,5%") || allFoods[0];
+      }
     }
 
     function renderSelectedFood() {
+      if (!selectedFood) return;
       document.getElementById("selectedFoodName").textContent = selectedFood.name;
       document.getElementById("selectedFoodMeta").textContent = `${Math.round(selectedFood.kcal)} kcal / 100g`;
       updatePreview();
     }
 
     function updatePreview() {
+      if (!selectedFood) return;
       const grams = Math.max(1, Number(document.getElementById("gramsInput").value) || 0);
       const kcal = Math.round((selectedFood.kcal * grams) / 100);
       document.getElementById("previewKcal").textContent = `${kcal} kcal`;
@@ -489,13 +500,13 @@
       const statusEl = document.getElementById("searchStatus");
       statusEl.textContent = extraMsg;
       if (!items.length) {
-        listEl.innerHTML = `<div class="result-item"><span>Kein Treffer &ndash; &uuml;ber &bdquo;+ Eigenes&ldquo; anlegen</span></div>`;
+        listEl.innerHTML = `<div class="result-item"><span>Kein Treffer &ndash; oben auf &bdquo;+ Eigenes&ldquo; tippen</span></div>`;
         return;
       }
       listEl.innerHTML = "";
       items.slice(0, 15).forEach((item) => {
         const div = document.createElement("div");
-        div.className = "result-item" + (item.name === selectedFood.name ? " active" : "");
+        div.className = "result-item" + (selectedFood && item.name === selectedFood.name ? " active" : "");
         div.innerHTML = `<span>${escapeHtml(item.name)}</span><span class="result-meta">${Math.round(item.kcal)} kcal / 100g</span>`;
         div.addEventListener("click", () => {
           selectedFood = item;
@@ -508,9 +519,9 @@
 
     async function searchOpenFoodFacts(query) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 3500);
+      const timeout = setTimeout(() => controller.abort(), 2000);
       try {
-        const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=8&lc=de`;
+        const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=6&lc=de`;
         const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timeout);
         if (!res.ok) return [];
@@ -538,7 +549,12 @@
         ? allFoods.filter(f => f.name.toLowerCase().includes(qLower))
         : allFoods.slice(0, 8);
 
-      renderResults(localMatches, q.length >= 2 ? "Lokale Treffer \u2013 Online-Suche l\u00e4uft..." : "");
+      if (localMatches.length > 0) {
+        selectedFood = localMatches[0];
+        renderSelectedFood();
+      }
+
+      renderResults(localMatches, q ? `${localMatches.length} Treffer gefunden` : "");
 
       clearTimeout(searchTimer);
       if (q.length >= 2) {
@@ -552,15 +568,20 @@
               combined.push(rm);
             }
           });
+          if (!selectedFood && combined.length > 0) {
+            selectedFood = combined[0];
+            renderSelectedFood();
+          }
           renderResults(
             combined,
-            remoteMatches.length ? "Lokale & Online-Treffer angezeigt" : "Lokale Treffer angezeigt"
+            combined.length ? `${combined.length} Treffer angezeigt` : "Kein Treffer \u2013 \u00fcber \u201e+ Eigenes\u201c anlegen"
           );
-        }, 300);
+        }, 200);
       }
     }
 
     function addEntry(meal, food, grams) {
+      if (!food) return;
       const day = todayKey();
       if (!state.entries[day]) state.entries[day] = [];
       const cleanGrams = Math.max(1, Number(grams) || 100);
@@ -682,6 +703,7 @@
     }
 
     document.getElementById("searchInput").addEventListener("input", handleSearchInput);
+    document.getElementById("searchInput").addEventListener("search", handleSearchInput);
     document.getElementById("gramsInput").addEventListener("input", updatePreview);
     document.querySelectorAll(".chip-btn[data-g]").forEach(btn => {
       btn.addEventListener("click", () => {
